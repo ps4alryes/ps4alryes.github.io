@@ -1,7 +1,7 @@
 var autoJbInterval;
 var lastScrollY = 0;
 var lastSection = "initial";           // For custom snap scroll on the PS4
-var projectName = "ALRYES96 PS4 HOST";
+var projectName = "مكتب آلريس للألعاب والأجهزة الإلكترونية | 07717614743";
 var hideUnsupportedPayloads = false;
 var defaultAutoJbTimer = 5;
 var reloadAfterJb = true;
