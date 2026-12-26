@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # v4
 # ALRYES96-TEXT-ONLY-BRAND-2026-12-07
-# Generated on 2026-11-21
+# Generated on 2026-12-25
 
 CACHE:
 ../../../
@@ -75,6 +75,8 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.13.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.14.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.8.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.9.bin
 ../../../includes/payloads/HEN/PS4HEN.bin

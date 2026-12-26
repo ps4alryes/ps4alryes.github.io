@@ -1,4 +1,6 @@
 var GOLDHEN_VERSIONS = {
+    'GHv2.4b19.3': 'goldhen_v2.4b19.3.bin',
+    'GHv2.4b19': 'goldhen_v2.4b19.bin',
     'GHv2.4b18.14': 'goldhen_v2.4b18.14.bin',
     'GHv2.4b18.13': 'goldhen_v2.4b18.13.bin',
     'GHv2.4b18.12': 'goldhen_v2.4b18.12.bin',
@@ -7,13 +9,29 @@ var GOLDHEN_VERSIONS = {
     'GHv2.4b18.8':  'goldhen_v2.4b18.8.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b18.14'; // Latest
+var GOLDHEN_DEFAULT = 'GHv2.4b19.3'; // Latest
+
+function getGoldHENDefaultVersion() {
+    var fw = parseFloat(getPs4FwVersion());
+
+    if (fw >= 5.05 && fw <= 5.07) return 'GHv2.4b18.13';
+    if (fw >= 6.71 && fw <= 6.72) return 'GHv2.4b18.14';
+
+
+    return GOLDHEN_DEFAULT;
+}
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
 function GoldHEN() {
-    var version = storage.getString('GHVer', GOLDHEN_DEFAULT);
-    var filename = GOLDHEN_VERSIONS[version] || GOLDHEN_VERSIONS[GOLDHEN_DEFAULT];
+    var defaultVersion = getGoldHENDefaultVersion();
+    var version = storage.getString('GHVer', defaultVersion);
+
+    if (!GOLDHEN_VERSIONS[version] || !isGoldHENVersionAllowed(version)) {
+        version = defaultVersion;
+    }
+
+    var filename = GOLDHEN_VERSIONS[version];
     storage.session.set('payload_path', HEN_BASE_PATH + filename);
 }
 
@@ -41,41 +59,82 @@ function chooseHEN() {
 }
 
 function setGoldHENVer(value) {
-    // Run centralized check
+    var defaultVersion = getGoldHENDefaultVersion();
+
     if (!isGoldHENVersionAllowed(value)) {
         alert(window.lang.unsupportedFirmware + user.ps4Fw);
-        value = GOLDHEN_DEFAULT;
-        // reset to latest version if firmware doesn't support older GoldHEN versions
-        var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + GOLDHEN_DEFAULT + '"]');
+        value = defaultVersion;
+
+        var goldHenRadio = document.querySelector(
+            'input[name="goldhen"][value="' + defaultVersion + '"]'
+        );
         if (goldHenRadio) goldHenRadio.checked = true;
     }
+
     if (!GOLDHEN_VERSIONS[value]) {
-        value = GOLDHEN_DEFAULT;
+        value = defaultVersion;
     }
+
     storage.set('GHVer', value);
 }
 
 function loadGoldHENVer() {
-    var goldHenVer = storage.getString('GHVer', GOLDHEN_DEFAULT);
-    // Fall back to default if stored value is no longer valid
-    if (!GOLDHEN_VERSIONS[goldHenVer]) goldHenVer = GOLDHEN_DEFAULT;
-    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + goldHenVer + '"]');
+    var defaultVersion = getGoldHENDefaultVersion();
+    var goldHenVer = storage.getString('GHVer', defaultVersion);
+
+    if (!GOLDHEN_VERSIONS[goldHenVer] ||
+        !isGoldHENVersionAllowed(goldHenVer)) {
+        goldHenVer = defaultVersion;
+    }
+
+    var goldHenRadio = document.querySelector(
+        'input[name="goldhen"][value="' + goldHenVer + '"]'
+    );
+
     if (goldHenRadio) goldHenRadio.checked = true;
 }
 
 function isGoldHENVersionAllowed(version) {
-    var fw = getPs4FwVersion();
+    var fw = parseFloat(getPs4FwVersion());
 
-    if (fw >= 14.02) {
-        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.13';
+    if (isNaN(fw)) return !!GOLDHEN_VERSIONS[version];
+
+    // Firmware 5.05 - 5.07
+    if (fw >= 5.05 && fw <= 5.07) {
+        return version === 'GHv2.4b18.13' ||
+               version === 'GHv2.4b18.12';
     }
 
-    // Firmware > 13.00: Only default and v18.12 are allowed
+
+    // Firmware 14.05
+    if (fw >= 14.05) {
+        return version === 'GHv2.4b19.3' ||
+               version === 'GHv2.4b19' ||
+               version === 'GHv2.4b18.14' ||
+               version === 'GHv2.4b18.13';
+    }
+
+    // Firmware above 13.00
     if (fw > 13.00) {
-        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13';
+        return version === 'GHv2.4b19.3' ||
+               version === 'GHv2.4b19' ||
+               version === 'GHv2.4b18.14' ||
+               version === 'GHv2.4b18.13' ||
+               version === 'GHv2.4b18.12';
     }
 
-    // Default fallback for supported lower firmwares
+    // Firmware 6.71 - 6.72: retain the previous v2.4b18 branch.
+    if (fw >= 6.71 && fw <= 6.72) {
+        return version !== 'GHv2.4b19.3' &&
+               version !== 'GHv2.4b19';
+    }
+
+    // Firmware 6.00 - 6.70
+    if (fw >= 6.00 && fw <= 6.70) {
+        return version === 'GHv2.4b19.3' ||
+               version === 'GHv2.4b19';
+    }
+
     return true;
 }
 
@@ -101,7 +160,7 @@ function loadJbFlavor() {
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.02 || fwNum < 5.05) ? true : false;
+    var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
     
     var hidenexHEN = !devMode;
 
