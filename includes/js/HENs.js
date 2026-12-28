@@ -162,7 +162,7 @@ function updateHenFlavorVisibility(fwVersion) {
     if (isNaN(fwNum)) return;
     var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
     
-    var hidenexHEN = !devMode;
+    var hidenexHEN = (fwNum < 9.00 || fwNum > 9.60);
 
     var hidePS4HEN = (fwNum > commonMax && fwNum != 4.55 && fwNum != 4.74) ? true : false;
 
