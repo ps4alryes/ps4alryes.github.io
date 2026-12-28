@@ -28,7 +28,7 @@ window.lang = {
   "fanDescription": "يضبط درجة الحرارة حيث سيتم تشغيل المروحة في وضع التوربو",
   "selectTemp": "قم بإختيار درجة حرارة",
   "default":  "الإفتراضي",
-$114.04: Slopkit Blackpool؛ على بعض أجهزة PS4 Pro قد تتوقف المرحلة الأولى بأمان قبل مرحلة النواة. 14.05: افتح صفحة EXLPO وأنت متصل بالإنترنت واضغط Start مرة واحدة لإكمال التخزين المؤقت. يبقى Payload Loader متاحاً.",
+  "payloaderFirmwareSemiSupported": "14.04: Slopkit Blackpool؛ على بعض أجهزة PS4 Pro قد تتوقف المرحلة الأولى بأمان قبل مرحلة النواة. 14.05: افتح صفحة EXLPO وأنت متصل بالإنترنت واضغط Start مرة واحدة لإكمال التخزين المؤقت. يبقى Payload Loader متاحاً.",
   "payloadRequiresPayloadLoader": "لا يمكن تحميل هذه الحمولة إلا عبر خادم Payload Loader نشط، مثل GoldHEN أو nexHEN.",
   "showAdvancedPayloads": "عرض الحمولات المتقدمة",
   "optionsHeader":  "الخيارات",
