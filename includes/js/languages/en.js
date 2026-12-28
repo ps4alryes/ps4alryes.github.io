@@ -30,7 +30,7 @@ window.lang = {
     "fanDescription": "Sets the temperature at which the fan switches to turbo mode.",
     "selectTemp": "Select a temperature",
     "default": "Default", // Shared default option label for fan and theme settings.
-    "payloaderFirmwareSemiSupported": "* Loading payloads through a Payload Loader server is supported on all firmware versions.",
+$114.04: Slopkit Blackpool; on some PS4 Pro models, stage 1 may stop safely before the kernel stage. 14.05: Open the dedicated EXLPO page while online and press Start once to complete caching. Payload Loader remains available.",
     "showAdvancedPayloads": "Show advanced payloads",
     "optionsHeader": "Options",
     "advanced": "Advanced",
